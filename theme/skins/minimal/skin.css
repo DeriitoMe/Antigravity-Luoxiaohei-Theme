@@ -1,0 +1,173 @@
+/* 简约 —— V4 定稿（纯平哑光版）
+   左：一整块深森墨绿侧栏，当前会话是浮起的纯白块 + 黑咻小圆点，底部盲压竹林小桥暗纹；
+   右：纯白画廊、中性石白微阶梯，无框排印表格，用户消息是中性石白块；亮青柠只留给发送键。
+   svg:xxx.svg 在打包时会内联成 data URL（文件在本文件夹的 svg/ 下）。
+   这里写的 html.lxh-on 会在打包时收窄成 html.lxh-on.lxh-skin-minimal。 */
+
+html.lxh-on { background: var(--t-canvas) !important; }
+
+html.lxh-on body {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* 右下角极淡的空间系灵质圆环（只是装饰，不挡点击） */
+html.lxh-on body::after {
+  content: "";
+  position: fixed;
+  right: -150px;
+  bottom: 70px;
+  width: 400px;
+  height: 400px;
+  background: url("svg:portal_rings.svg") center / contain no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 1;
+}
+html.lxh-on.lxh-dark body::after { filter: invert(1) sepia(1) hue-rotate(40deg) saturate(3); opacity: 0.08; }
+
+/* ---------- 侧栏：深森墨绿整块 + 底部竹林小桥盲压暗纹 ----------
+   .lxh-sidebar / .lxh-side-row / .lxh-side-active 由 core/sidebar.js 按“背景色等于侧栏色”自动识别并打上，
+   不依赖 Antigravity 各版本会变的类名；.bg-sidebar 和 data-testid 是旧版本的写法，一并保留。 */
+html.lxh-on :is(.bg-sidebar, .lxh-sidebar) {
+  background: var(--t-side) url("svg:sidebar_bamboo_bridge_emboss.svg") left bottom / 100% auto no-repeat !important;
+  color: var(--t-side-ink) !important;
+  border-right: 1px solid var(--t-side-rule) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  --foreground: var(--t-side-ink);
+  --muted-foreground: var(--t-side-muted);
+  --placeholder: var(--t-side-muted);
+  --border: var(--t-side-rule);
+  --secondary: var(--t-side-raised);
+  --muted: var(--t-side-sunken);
+  --accent: var(--t-side-raised);
+  --primary: var(--t-accent);
+}
+/* 深色底上统一用浅色字：侧栏里的文字一律继承侧栏的浅色（输入框、弹出菜单除外） */
+html.lxh-on :is(.bg-sidebar, .lxh-sidebar) :not(input, textarea, select, [role="menu"], [role="menu"] *, [role="dialog"], [role="dialog"] *, [role="listbox"], [role="listbox"] *) {
+  color: inherit !important;
+}
+html.lxh-on :is(.bg-sidebar, .lxh-sidebar) :is(h1, h2, h3, h4, h5, small) { color: var(--t-side-muted) !important; }
+html.lxh-on :is(.bg-sidebar, .lxh-sidebar) hr,
+html.lxh-on :is(.bg-sidebar, .lxh-sidebar) [role="separator"] { border-color: var(--t-side-rule) !important; background: var(--t-side-rule) !important; }
+
+/* 每一行（会话、项目、导航）各是一个独立的小框：浅一档的底 + 一圈细光边，
+   外圈用侧栏色描一道 2px 当作行与行之间的缝，不改变任何尺寸和布局 */
+html.lxh-on :is([data-testid="conversation-row-sidebar"], .lxh-side-row) {
+  background-color: var(--t-row) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 0 0 2px var(--t-side), inset 0 0 0 3px var(--t-row-edge) !important;
+  color: var(--t-side-ink) !important;
+  transition: background-color 0.15s ease;
+}
+html.lxh-on :is([data-testid="conversation-row-sidebar"], .lxh-side-row):hover { background-color: var(--t-row-hover) !important; }
+/* 当前会话：浮起的纯白块 + 墨黑字，左侧一颗黑咻小圆点 */
+html.lxh-on :is([data-testid="conversation-row-sidebar"][data-selected="true"], .lxh-side-active) {
+  background: var(--t-active) url("svg:heixiu_pip.svg") 10px center / 14px 14px no-repeat !important;
+  padding-left: 32px !important;
+  color: var(--t-active-ink) !important;
+  box-shadow: inset 0 0 0 2px var(--t-side), var(--t-active-shadow) !important;
+  font-weight: 600;
+}
+html.lxh-on :is([data-testid="conversation-row-sidebar"][data-selected="true"], .lxh-side-active) * { color: inherit !important; }
+
+/* ---------- 输入框：纯白、细光感边、轻轻浮起的投影；纯平，不做玻璃 ---------- */
+html.lxh-on .surface-composer-card {
+  background: var(--t-canvas) !important;
+  border: 1px solid var(--t-hairline-strong) !important;
+  border-radius: var(--t-radius-composer) !important;
+  box-shadow: 0 12px 32px -14px rgba(14, 15, 12, 0.16) !important;
+  backdrop-filter: none !important;
+}
+html.lxh-on.lxh-dark .surface-composer-card { background: var(--t-subtle) !important; box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5) !important; }
+html.lxh-on .surface-composer-card:focus-within { border-color: var(--t-focus) !important; }
+html.lxh-on .surface-composer-card :is(button, [role="button"]) {
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+/* 发送键：亮青柠纯色圆钮 + 墨黑箭头（全界面唯一的亮色块） */
+html.lxh-on [data-testid="send-button"]:not(:disabled),
+html.lxh-on [data-testid="input-cancel-button"] {
+  background: var(--t-accent) !important;
+  color: var(--t-accent-ink) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 你的消息：中性石白块 + 极淡细边，不染绿 ---------- */
+html.lxh-on [data-testid="user-message-content"],
+html.lxh-on .agy-user-bubble {
+  background: var(--t-user) !important;
+  color: var(--t-user-ink) !important;
+  border: 1px solid var(--t-user-border) !important;
+  border-radius: var(--t-radius-user) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 排版 ---------- */
+html.lxh-on [data-markdown-root] { color: var(--t-ink-body); }
+html.lxh-on [data-markdown-root] :is(h1, h2, h3, strong) { color: var(--t-ink) !important; }
+html.lxh-on [data-markdown-root] :is(h1, h2, h3) { font-weight: 700 !important; letter-spacing: -0.01em; }
+html.lxh-on [data-markdown-root] a { color: var(--t-link); text-decoration: underline; text-decoration-color: var(--t-hairline-strong); text-underline-offset: 3px; }
+html.lxh-on [data-markdown-root] a:hover { text-decoration-color: currentColor; }
+html.lxh-on [data-markdown-root] hr { border: 0 !important; border-top: 1px solid var(--t-hairline) !important; }
+html.lxh-on [data-markdown-root] blockquote { border-left: 2px solid var(--t-hairline-strong) !important; color: var(--t-muted); }
+
+/* 行内代码：中性石白小块 + 深森字 */
+html.lxh-on [data-markdown-root] :not(pre) > code {
+  background: var(--t-chip) !important;
+  color: var(--t-chip-ink) !important;
+  border: 1px solid var(--t-chip-border);
+  border-radius: 5px;
+  padding: 0.05em 0.35em;
+}
+/* 代码块：中性石白底 + 细边 */
+html.lxh-on [data-markdown-root] pre,
+html.lxh-on .prose pre {
+  background: var(--t-subtle) !important;
+  border: 1px solid var(--t-hairline) !important;
+  border-radius: var(--t-radius-code) !important;
+  box-shadow: none !important;
+}
+html.lxh-on .xterm,
+html.lxh-on .xterm-viewport,
+html.lxh-on .monaco-editor,
+html.lxh-on .monaco-editor-background { background-color: var(--t-subtle) !important; }
+
+/* 表格：无框排印——没有竖线和底色，表头小号灰字，行与行之间一根细线 */
+html.lxh-on [data-markdown-root] table { background: transparent !important; border: 0 !important; border-collapse: collapse; }
+html.lxh-on [data-markdown-root] :is(th, td) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--t-hairline-soft) !important;
+  background: transparent !important;
+}
+html.lxh-on [data-markdown-root] th {
+  color: var(--t-muted) !important;
+  font-weight: 600;
+  font-size: 0.92em;
+  border-bottom: 1px solid var(--t-hairline-strong) !important;
+}
+html.lxh-on [data-markdown-root] td:first-child { color: var(--t-ink); font-weight: 600; }
+
+/* 选中文字与滚动条 */
+html.lxh-on ::selection { background: var(--t-sel); }
+html.lxh-on ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.lxh-on ::-webkit-scrollbar-track { background: transparent; }
+html.lxh-on ::-webkit-scrollbar-thumb { background: var(--t-hairline-strong); border: 3px solid transparent; border-radius: 999px; background-clip: padding-box; }
+html.lxh-on ::-webkit-scrollbar-thumb:hover { background-color: var(--t-muted); }
+
+/* 爪印菜单：深森圆钮 + 亮青柠爪印；面板纯白细边 */
+html.lxh-on #lxh-menu .lxh-paw { background: var(--t-side); color: var(--t-accent); border: 1px solid var(--t-side-rule); backdrop-filter: none; opacity: 0.9; }
+html.lxh-on #lxh-menu .lxh-panel { background: var(--t-canvas); color: var(--t-ink); border: 1px solid var(--t-hairline-strong); border-radius: 12px; box-shadow: 0 16px 40px -16px rgba(14, 15, 12, 0.25); backdrop-filter: none; overflow: hidden; }
+html.lxh-on #lxh-menu .lxh-panel-title { background: var(--t-side); color: #ffffff; margin: -10px -6px 6px; padding: 10px 16px; }
+html.lxh-on #lxh-menu .lxh-row { border-radius: var(--t-radius-nav); }
+html.lxh-on #lxh-menu .lxh-row:hover { background: var(--t-subtle); }
+html.lxh-on #lxh-menu .lxh-sep { border-top-color: var(--t-hairline); color: var(--t-muted); }
+html.lxh-on #lxh-menu .lxh-panel-foot { color: var(--t-muted); }
+html.lxh-on #lxh-menu .lxh-row input { accent-color: #163300; }
+html.lxh-on.lxh-dark #lxh-menu .lxh-row input { accent-color: var(--t-accent); }
+
+/* 小黑的气泡：纯白 + 细边 */
+html.lxh-on .lxh-cat .lxh-bubble { background: var(--t-canvas); color: var(--t-ink); border: 1px solid var(--t-hairline-strong); border-radius: 10px; box-shadow: 0 6px 16px -8px rgba(14, 15, 12, 0.2); }
+html.lxh-on .lxh-cat .lxh-bubble.lxh-sticky { border: 1.5px solid #163300; }
+html.lxh-on.lxh-dark .lxh-cat .lxh-bubble.lxh-sticky { border-color: var(--t-accent); }

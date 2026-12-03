@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小黑动作检查</title>
+<style>
+  body { margin: 0; padding: 16px; background: #eef1e6; font: 13px system-ui, "Microsoft YaHei UI", sans-serif; color: #2b3a26; }
+  h3 { margin: 18px 0 8px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; padding: 14px; border-radius: 10px; }
+  .light { background: #f6f4e8; }
+  .dark { background: #1c2a20; color: #dfe8d6; }
+  .green { background: #4e8a2e; color: #f2f6ea; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cell .stage { display: flex; align-items: flex-end; justify-content: center; min-width: 90px; height: 110px; border-bottom: 3px solid #9fb596; }
+  .dark .cell img { filter: drop-shadow(0 0 1px rgba(214, 232, 196, 0.7)) drop-shadow(0 0 5px rgba(170, 210, 140, 0.18)); }
+  /* 不需要输入框：只借用注入脚本里的素材 */
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>window.__LXH_NO_BOOT__ = true;</script>
+<script src="../dist/inject.js"></script>
+<script>
+  const out = document.getElementById('out');
+  const sp = window.__LXH_SPRITES__ || {};
+  for (const [cls, title] of [['light', '浅色界面'], ['dark', '深色界面'], ['green', 'TV 溪水绿']]) {
+    out.insertAdjacentHTML('beforeend', `<h3>${title}</h3><div class="row ${cls}"></div>`);
+    const row = out.lastElementChild;
+    for (const [k, s] of Object.entries(sp)) {
+      const w = Math.round(s.w * s.scale), h = Math.round(s.h * s.scale);
+      row.insertAdjacentHTML('beforeend', `<div class="cell"><div class="stage"><img src="${s.anim}" width="${w}" height="${h}" alt="${k}"></div><div>${k} · ${w}×${h}</div></div>`);
+    }
+  }
+</script>
+</body>
+</html>

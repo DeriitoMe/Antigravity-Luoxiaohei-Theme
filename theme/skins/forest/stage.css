@@ -1,0 +1,93 @@
+/* 背景舞台：固定在最底层（z-index:-1，在画布底色之上、所有界面内容之下），不接收鼠标。 */
+#lxh-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+html:not(.lxh-on) #lxh-stage { display: none; }
+
+#lxh-stage > div { position: absolute; inset: 0; }
+
+/* 底图：两张候选背景（bg01 / bg02）；素材缺失时退回渐变占位 */
+#lxh-stage .lxh-bg {
+  background-color: #cfdcbf;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+#lxh-stage .lxh-bg.lxh-placeholder {
+  background-image:
+    radial-gradient(120% 55% at 50% 110%, rgba(96, 168, 182, 0.95) 0 24%, rgba(96, 168, 182, 0) 42%),
+    radial-gradient(28% 70% at 4% 35%, rgba(46, 92, 44, 0.9), transparent 72%),
+    radial-gradient(30% 75% at 97% 30%, rgba(40, 86, 42, 0.9), transparent 72%),
+    radial-gradient(26% 32% at 18% 78%, rgba(78, 132, 58, 0.75), transparent 70%),
+    radial-gradient(26% 32% at 84% 76%, rgba(72, 126, 56, 0.75), transparent 70%),
+    radial-gradient(50% 40% at 50% 0%, rgba(255, 248, 205, 0.7), transparent 70%),
+    linear-gradient(180deg, #a6c98c 0%, #c9dfaa 40%, #b4d29a 68%, #8fbfae 100%);
+}
+html.lxh-dark #lxh-stage .lxh-bg { background-color: #0f1712; }
+html.lxh-dark #lxh-stage .lxh-bg.lxh-placeholder {
+  background-image:
+    radial-gradient(120% 60% at 50% 108%, rgba(40, 80, 90, 0.8) 0 22%, transparent 40%),
+    radial-gradient(40% 35% at 12% 30%, rgba(30, 55, 30, 0.7), transparent 70%),
+    radial-gradient(45% 40% at 90% 25%, rgba(25, 50, 30, 0.7), transparent 70%),
+    linear-gradient(180deg, #0d1510 0%, #142019 55%, #11201f 100%);
+}
+/* 暗色模式没有单独的夜景图：把白天的图整体压暗（只调亮度，不加光效） */
+html.lxh-dark #lxh-stage .lxh-bg:not(.lxh-placeholder) { filter: brightness(0.42) saturate(0.75) hue-rotate(8deg) contrast(1.05); }
+
+/* 阅读纱（仅 bg01）：中间对话区更亮更静，两侧留给人物。bg02 是 TV 平涂风，不加任何渐变遮罩。 */
+html.lxh-flat #lxh-stage .lxh-veil,
+html.lxh-flat #lxh-stage .lxh-leaves { display: none; }
+#lxh-stage .lxh-veil {
+  opacity: var(--lxh-k, 0.5);
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(248, 247, 236, 0.0) 18%, rgba(248, 247, 236, 0.55) 34%, rgba(248, 247, 236, 0.62) 50%, rgba(248, 247, 236, 0.55) 66%, rgba(248, 247, 236, 0) 82%, transparent 100%),
+    linear-gradient(180deg, rgba(248, 247, 236, 0.15) 0%, rgba(248, 247, 236, 0) 30%, rgba(248, 247, 236, 0) 75%, rgba(248, 247, 236, 0.35) 100%);
+}
+html.lxh-dark #lxh-stage .lxh-veil {
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(10, 15, 12, 0) 18%, rgba(10, 15, 12, 0.5) 34%, rgba(10, 15, 12, 0.58) 50%, rgba(10, 15, 12, 0.5) 66%, rgba(10, 15, 12, 0) 82%, transparent 100%),
+    linear-gradient(180deg, rgba(10, 15, 12, 0.25) 0%, transparent 30%, transparent 75%, rgba(10, 15, 12, 0.4) 100%);
+}
+
+/* 落叶 */
+#lxh-stage .lxh-leaf {
+  position: absolute;
+  top: -40px;
+  width: 18px;
+  height: 18px;
+  animation: lxh-fall var(--dur, 18s) linear var(--delay, 0s) infinite;
+}
+#lxh-stage .lxh-leaf svg { width: 100%; height: 100%; animation: lxh-sway calc(var(--dur, 18s) / 6) ease-in-out infinite alternate; }
+html.lxh-dark #lxh-stage .lxh-leaf { opacity: 0.45; }
+
+/* 萤火（仅夜色） */
+#lxh-stage .lxh-flies { display: none; }
+html.lxh-dark #lxh-stage .lxh-flies,
+html.lxh-night #lxh-stage .lxh-flies { display: block; }
+#lxh-stage .lxh-fly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f4f7a8;
+  box-shadow: 0 0 8px 3px rgba(230, 240, 120, 0.55), 0 0 18px 6px rgba(200, 230, 90, 0.25);
+  animation: lxh-drift var(--dur, 14s) ease-in-out var(--delay, 0s) infinite alternate, lxh-glow 3.2s ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes lxh-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.9; }
+  92% { opacity: 0.9; }
+  100% { transform: translate3d(var(--drift, -60px), 110vh, 0) rotate(var(--spin, 360deg)); opacity: 0; }
+}
+@keyframes lxh-sway { from { transform: translateX(-12px) rotate(-18deg); } to { transform: translateX(12px) rotate(18deg); } }
+@keyframes lxh-drift { from { transform: translate(0, 0); } to { transform: translate(var(--dx, 40px), var(--dy, -30px)); } }
+@keyframes lxh-glow { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+
+html.lxh-still #lxh-stage * { animation-play-state: paused !important; }
+html.lxh-still #lxh-stage .lxh-leaf { display: none; }

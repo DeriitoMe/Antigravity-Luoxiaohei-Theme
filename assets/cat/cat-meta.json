@@ -1,0 +1,232 @@
+{
+  "lie_daze": {
+    "src": "01_趴伏发呆_伴黑咻.gif",
+    "w": 303,
+    "h": 254,
+    "id": "01",
+    "scale": 0.27,
+    "faces": "front",
+    "frames": 9,
+    "loopMs": 1170
+  },
+  "lie_tail": {
+    "src": "02_趴桌甩尾逗黑咻.gif",
+    "w": 156,
+    "h": 190,
+    "id": "02",
+    "scale": 0.42,
+    "faces": "front",
+    "frames": 8,
+    "loopMs": 800
+  },
+  "nap_sit": {
+    "src": "03_坐姿闭眼打盹.gif",
+    "w": 282,
+    "h": 258,
+    "id": "03",
+    "scale": 0.2,
+    "faces": "front",
+    "frames": 2,
+    "loopMs": 270
+  },
+  "walk": {
+    "src": "04_侧身悠闲散步.gif",
+    "w": 167,
+    "h": 108,
+    "id": "04",
+    "scale": 0.48,
+    "faces": "right",
+    "frames": 7,
+    "loopMs": 1190
+  },
+  "run": {
+    "src": "05_四足奔跑循环.gif",
+    "w": 207,
+    "h": 186,
+    "id": "05",
+    "scale": 0.32,
+    "faces": "left",
+    "frames": 12,
+    "loopMs": 960
+  },
+  "leap": {
+    "src": "06_腾空快跑跳跃.gif",
+    "w": 195,
+    "h": 176,
+    "id": "06",
+    "scale": 0.34,
+    "faces": "left",
+    "frames": 12,
+    "loopMs": 1200
+  },
+  "roll": {
+    "src": "07_团子扭身移动.gif",
+    "w": 179,
+    "h": 169,
+    "id": "07",
+    "scale": 0.3,
+    "faces": "front",
+    "frames": 12,
+    "loopMs": 1200
+  },
+  "wand": {
+    "src": "08_扑玩逗猫棒.gif",
+    "w": 345,
+    "h": 324,
+    "id": "08",
+    "scale": 0.28,
+    "faces": "front",
+    "frames": 8,
+    "loopMs": 800
+  },
+  "bat": {
+    "src": "09_举爪拍打黑咻.gif",
+    "w": 186,
+    "h": 179,
+    "id": "09",
+    "scale": 0.3,
+    "faces": "front",
+    "frames": 5,
+    "loopMs": 350
+  },
+  "poke": {
+    "src": "10_低头戳地玩耍.gif",
+    "w": 306,
+    "h": 268,
+    "id": "10",
+    "scale": 0.23,
+    "faces": "front",
+    "frames": 47,
+    "loopMs": 3760
+  },
+  "groom": {
+    "src": "12_端坐舔爪理毛.gif",
+    "w": 179,
+    "h": 200,
+    "id": "12",
+    "scale": 0.33,
+    "faces": "front",
+    "frames": 8,
+    "loopMs": 640
+  },
+  "shake": {
+    "src": "13_呆萌摇头待机.gif",
+    "w": 185,
+    "h": 170,
+    "id": "13",
+    "scale": 0.34,
+    "faces": "front",
+    "frames": 10,
+    "loopMs": 700
+  },
+  "happy": {
+    "src": "14_开心眯眼笑_黑咻.gif",
+    "w": 305,
+    "h": 286,
+    "id": "14",
+    "scale": 0.23,
+    "faces": "front",
+    "frames": 4,
+    "loopMs": 320
+  },
+  "wave": {
+    "src": "15_挥爪打招呼告别.gif",
+    "w": 171,
+    "h": 201,
+    "id": "15",
+    "scale": 0.3,
+    "faces": "front",
+    "frames": 16,
+    "loopMs": 1280
+  },
+  "surf": {
+    "src": "16_溪水划水冲浪.gif",
+    "w": 231,
+    "h": 211,
+    "id": "16",
+    "scale": 0.34,
+    "faces": "front",
+    "frames": 26,
+    "loopMs": 2080
+  },
+  "melon": {
+    "src": "17_夏天吃西瓜.gif",
+    "w": 171,
+    "h": 168,
+    "id": "17",
+    "scale": 0.35,
+    "faces": "front",
+    "frames": 21,
+    "loopMs": 2100
+  },
+  "burger": {
+    "src": "18_开心啃汉堡.gif",
+    "w": 136,
+    "h": 141,
+    "id": "18",
+    "scale": 0.44,
+    "faces": "front",
+    "frames": 44,
+    "loopMs": 4400
+  },
+  "guitar": {
+    "src": "19_摇滚弹吉他.gif",
+    "w": 195,
+    "h": 165,
+    "id": "19",
+    "scale": 0.42,
+    "faces": "front",
+    "frames": 6,
+    "loopMs": 600
+  },
+  "coins": {
+    "src": "20_数小钱钱.gif",
+    "w": 174,
+    "h": 199,
+    "id": "20",
+    "scale": 0.33,
+    "faces": "front",
+    "frames": 8,
+    "loopMs": 640
+  },
+  "toss_tail": {
+    "src": "xiaohei_toss_tail.gif",
+    "w": 148,
+    "h": 125,
+    "id": "",
+    "scale": 0.42,
+    "faces": "front",
+    "frames": 4,
+    "loopMs": 400
+  },
+  "heixiu_spin": {
+    "src": "heixiu_spin_air.gif",
+    "w": 46,
+    "h": 42,
+    "id": "",
+    "scale": 0.5,
+    "faces": "front",
+    "frames": 7,
+    "loopMs": 490
+  },
+  "heixiu_watch": {
+    "src": "heixiu_supervise.gif",
+    "w": 69,
+    "h": 87,
+    "id": "",
+    "scale": 0.4,
+    "faces": "front",
+    "frames": 9,
+    "loopMs": 1170
+  },
+  "heixiu_happy": {
+    "src": "heixiu_happy.gif",
+    "w": 65,
+    "h": 56,
+    "id": "",
+    "scale": 0.45,
+    "faces": "front",
+    "frames": 4,
+    "loopMs": 320
+  }
+}

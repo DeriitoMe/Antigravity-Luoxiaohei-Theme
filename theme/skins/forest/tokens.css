@@ -1,0 +1,181 @@
+/* 大面积面板（--background/--content/--shell 等）的不透明度 = 基准值 × --lxh-k；侧栏（--sidebar）用 --lxh-ks。
+   两个系数由爪印菜单里的「对话区 / 侧栏清晰度」滑块写到 html 上（越清晰系数越小）。
+   Antigravity 里这些层会层层叠加，所以基准值本身不宜高。 */
+
+/* 设计变量覆盖。Antigravity 可能把变量写在 html、body 或任意带 .dark 的元素上，所以这几处都要覆盖。
+   面板类变量改成半透明，让背后的绿荫小溪透出来；文字类变量保持高对比。 */
+
+/* ---------- 亮色：午后溪林 ---------- */
+html.lxh-on,
+html.lxh-on body,
+html.lxh-on body :is(.light, .theme-light) {
+  --background: rgba(246, 244, 232, calc(0.52 * var(--lxh-k, 0.5))) !important;
+  --content: rgba(248, 247, 238, calc(0.46 * var(--lxh-k, 0.5))) !important;
+  --shell: rgba(232, 239, 222, calc(0.58 * var(--lxh-k, 0.5))) !important;
+  --sidebar: rgba(229, 237, 218, calc(0.68 * var(--lxh-ks, 0.5))) !important;
+  --sidebar-secondary: rgba(79, 122, 74, 0.14) !important;
+  --sidebar-muted: rgba(79, 122, 74, 0.08) !important;
+  --sidebar-border: rgba(45, 72, 40, 0.14) !important;
+  --vscode-sideBar-background: rgba(229, 237, 218, calc(0.68 * var(--lxh-ks, 0.5))) !important;
+  --card: rgba(252, 251, 244, 0.86) !important;
+  --card-border: rgba(45, 72, 40, 0.16) !important;
+  --card-edge: rgba(45, 72, 40, 0.16) !important;
+  --glass: rgba(252, 251, 244, 0.80) !important;
+  --glass-border: rgba(45, 72, 40, 0.16) !important;
+  --glass-highlight: rgba(255, 255, 255, 0.5) !important;
+  --onyx-frame: rgba(236, 241, 226, calc(0.75 * var(--lxh-k, 0.5))) !important;
+  --onyx-well: rgba(229, 237, 218, calc(0.7 * var(--lxh-k, 0.5))) !important;
+  --onyx-raised: rgba(252, 251, 244, 0.9) !important;
+  --onyx-selected: rgba(79, 122, 74, 0.16) !important;
+  --onyx-key: rgba(252, 251, 244, 0.9) !important;
+  --primary: #4f7a4a !important;
+  --primary-foreground: #f8f6ec !important;
+  --foreground: #1e281b !important;
+  --secondary: rgba(79, 122, 74, 0.10) !important;
+  --secondary-foreground: #24301f !important;
+  --muted: rgba(79, 122, 74, 0.07) !important;
+  --muted-foreground: #475443 !important;
+  --placeholder: #76826f !important;
+  --border: rgba(45, 72, 40, 0.16) !important;
+  --sash-line: rgba(45, 72, 40, 0.14) !important;
+  --link: #2c6b66 !important;
+  --color-link: #2c6b66 !important;
+  --focus-ring-color: rgba(79, 122, 74, 0.45) !important;
+  --nux-focus-ring: rgba(79, 122, 74, 0.45) !important;
+  --home-glow: rgba(150, 200, 110, 0.14) !important;
+  --editor-selection-background: rgba(143, 196, 106, 0.32) !important;
+
+  --lxh-canvas: #dfe8d2;
+  --lxh-reply: rgba(234, 243, 224, 0.66);
+  --lxh-reply-head: rgba(79, 122, 74, 0.10);
+  --lxh-reply-table: rgba(240, 246, 232, 0.78);
+  --lxh-reply-border: rgba(79, 122, 74, 0.18);
+  --lxh-bubble: rgba(168, 208, 132, 0.30);
+  --lxh-bubble-border: rgba(79, 122, 74, 0.20);
+  --lxh-code: rgba(251, 251, 245, 0.92);
+  --lxh-ring: rgba(79, 122, 74, 0.38);
+  --lxh-glow: rgba(143, 196, 106, 0.28);
+  --lxh-shadow: rgba(40, 70, 35, 0.14);
+  --lxh-thumb: rgba(79, 122, 74, 0.35);
+  color-scheme: light;
+}
+
+/* ---------- 暗色：萤火夜林 ---------- */
+html.lxh-on.lxh-dark,
+html.lxh-on.lxh-dark body,
+html.lxh-on.lxh-dark body :is(.dark, .theme-dark) {
+  --background: rgba(13, 19, 15, calc(0.56 * var(--lxh-k, 0.5))) !important;
+  --content: rgba(14, 20, 16, calc(0.50 * var(--lxh-k, 0.5))) !important;
+  --shell: rgba(16, 24, 18, calc(0.64 * var(--lxh-k, 0.5))) !important;
+  --sidebar: rgba(15, 22, 17, calc(0.74 * var(--lxh-ks, 0.5))) !important;
+  --sidebar-secondary: rgba(143, 196, 106, 0.14) !important;
+  --sidebar-muted: rgba(143, 196, 106, 0.08) !important;
+  --sidebar-border: rgba(200, 230, 180, 0.10) !important;
+  --vscode-sideBar-background: rgba(15, 22, 17, calc(0.74 * var(--lxh-ks, 0.5))) !important;
+  --card: rgba(24, 32, 26, 0.88) !important;
+  --card-border: rgba(200, 230, 180, 0.13) !important;
+  --card-edge: rgba(200, 230, 180, 0.13) !important;
+  --glass: rgba(24, 32, 26, 0.82) !important;
+  --glass-border: rgba(200, 230, 180, 0.13) !important;
+  --glass-highlight: rgba(255, 255, 255, 0.04) !important;
+  --onyx-frame: rgba(20, 28, 22, calc(0.8 * var(--lxh-k, 0.5))) !important;
+  --onyx-well: rgba(15, 22, 17, calc(0.75 * var(--lxh-k, 0.5))) !important;
+  --onyx-raised: rgba(28, 37, 30, 0.9) !important;
+  --onyx-selected: rgba(143, 196, 106, 0.16) !important;
+  --onyx-key: rgba(28, 37, 30, 0.9) !important;
+  --primary: #93c86c !important;
+  --primary-foreground: #0f1610 !important;
+  --foreground: #e5ecdb !important;
+  --secondary: rgba(143, 196, 106, 0.12) !important;
+  --secondary-foreground: #dce6d0 !important;
+  --muted: rgba(143, 196, 106, 0.08) !important;
+  --muted-foreground: #a7b49f !important;
+  --placeholder: #7f8c78 !important;
+  --border: rgba(200, 230, 180, 0.13) !important;
+  --sash-line: rgba(200, 230, 180, 0.10) !important;
+  --link: #8fd0c4 !important;
+  --color-link: #8fd0c4 !important;
+  --focus-ring-color: rgba(147, 200, 108, 0.5) !important;
+  --nux-focus-ring: rgba(147, 200, 108, 0.5) !important;
+  --home-glow: rgba(220, 230, 120, 0.06) !important;
+  --editor-selection-background: rgba(147, 200, 108, 0.28) !important;
+
+  --lxh-canvas: #0e1511;
+  --lxh-reply: rgba(26, 42, 31, 0.70);
+  --lxh-reply-head: rgba(143, 196, 106, 0.10);
+  --lxh-reply-table: rgba(22, 36, 27, 0.80);
+  --lxh-reply-border: rgba(170, 215, 140, 0.16);
+  --lxh-bubble: rgba(110, 160, 90, 0.20);
+  --lxh-bubble-border: rgba(170, 215, 140, 0.16);
+  --lxh-code: rgba(12, 17, 13, 0.9);
+  --lxh-ring: rgba(147, 200, 108, 0.32);
+  --lxh-glow: rgba(220, 230, 120, 0.18);
+  --lxh-shadow: rgba(0, 0, 0, 0.35);
+  --lxh-thumb: rgba(170, 215, 140, 0.25);
+  color-scheme: dark;
+}
+
+/* ---------- bg02 TV 平涂竹林溪流：背景本身饱和度高、中间就是亮绿溪水，
+   不加渐变遮罩，改用更不透明的纯色磨砂面板保证正文和代码可读 ---------- */
+html.lxh-on.lxh-flat:not(.lxh-dark),
+html.lxh-on.lxh-flat:not(.lxh-dark) body,
+html.lxh-on.lxh-flat:not(.lxh-dark) body :is(.light, .theme-light) {
+  --background: rgba(246, 250, 244, calc(0.62 * var(--lxh-k, 0.5))) !important;
+  --content: rgba(246, 250, 244, calc(0.66 * var(--lxh-k, 0.5))) !important;
+  --shell: rgba(238, 245, 234, calc(0.62 * var(--lxh-k, 0.5))) !important;
+  --sidebar: rgba(240, 246, 236, calc(0.80 * var(--lxh-ks, 0.5))) !important;
+  --vscode-sideBar-background: rgba(240, 246, 236, calc(0.80 * var(--lxh-ks, 0.5))) !important;
+  --card: rgba(250, 252, 248, 0.92) !important;
+  --glass: rgba(250, 252, 248, 0.86) !important;
+  --primary: #2e7d5b !important;
+  --link: #2e6b5b !important;
+  --color-link: #2e6b5b !important;
+  --lxh-canvas: #4e8a2e;
+}
+html.lxh-on.lxh-dark.lxh-flat,
+html.lxh-on.lxh-dark.lxh-flat body,
+html.lxh-on.lxh-dark.lxh-flat body :is(.dark, .theme-dark) {
+  --background: rgba(20, 34, 26, calc(0.64 * var(--lxh-k, 0.5))) !important;
+  --content: rgba(20, 34, 26, calc(0.68 * var(--lxh-k, 0.5))) !important;
+  --shell: rgba(18, 30, 23, calc(0.74 * var(--lxh-k, 0.5))) !important;
+  --sidebar: rgba(18, 30, 23, calc(0.86 * var(--lxh-ks, 0.5))) !important;
+  --vscode-sideBar-background: rgba(18, 30, 23, calc(0.86 * var(--lxh-ks, 0.5))) !important;
+  --card: rgba(24, 38, 30, 0.92) !important;
+  --glass: rgba(24, 38, 30, 0.86) !important;
+}
+
+/* ---------- 弹窗、下拉菜单、浮层：一律不透明 ----------
+   设置窗口等弹窗用的是和主界面同一套面板变量，主界面为了透出背景把它们调成了半透明，
+   弹窗叠在对话上就会看不清。这里在弹窗元素上把面板变量重新定义成不透明的纯色，弹窗内部全部继承。 */
+html.lxh-on body :is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper]) {
+  --background: #f6f4ea !important;
+  --content: #f8f7ef !important;
+  --shell: #eef2e6 !important;
+  --sidebar: #edf2e5 !important;
+  --vscode-sideBar-background: #edf2e5 !important;
+  --card: #fcfbf5 !important;
+  --glass: #fcfbf5 !important;
+  --onyx-frame: #eef2e5 !important;
+  --onyx-well: #e9efe0 !important;
+  --onyx-raised: #fcfbf5 !important;
+  --onyx-key: #fcfbf5 !important;
+  --secondary: #e6eedc !important;
+  --muted: #edf2e5 !important;
+  --lxh-reply: #eef4e6;
+}
+html.lxh-on.lxh-dark body :is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper]) {
+  --background: #141c17 !important;
+  --content: #151d18 !important;
+  --shell: #18221b !important;
+  --sidebar: #172019 !important;
+  --vscode-sideBar-background: #172019 !important;
+  --card: #1c261f !important;
+  --glass: #1c261f !important;
+  --onyx-frame: #19221c !important;
+  --onyx-well: #161e18 !important;
+  --onyx-raised: #1f2a22 !important;
+  --onyx-key: #1f2a22 !important;
+  --secondary: #223027 !important;
+  --muted: #1b251e !important;
+  --lxh-reply: #1d2a21;
+}

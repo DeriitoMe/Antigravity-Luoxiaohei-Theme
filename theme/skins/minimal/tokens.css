@@ -1,0 +1,144 @@
+/* 简约 —— V4 定稿：深森墨绿 #163300 × 纯白画廊 #FFFFFF（来自 handoff_package/ui_design_v4）
+   按用户决定做的调整：
+   - 不用液态玻璃：输入框、按键都是纯平哑光（V4 的渐变 / 高光 / 内阴影全部去掉）；
+   - 不做底图切换：只有纯白画廊一种；
+   - 次要文字加深到 WCAG AA：V4 原值 #7F847D 在白底只有 3.8:1、侧栏 44% 白只有 3.9:1，
+     改为 #6A6F68（5.1:1）和 56% 白（5.4:1）；深色同理。
+   亮青柠 #9FE870 只用在发送键、黑咻小圆点、侧栏暗纹（总面积 ≤5%），右侧工作区零绿染。 */
+
+html.lxh-on {
+  /* 左侧深森侧栏 */
+  --t-side: #163300;
+  --t-side-ink: rgba(255, 255, 255, 0.9);
+  --t-side-muted: rgba(255, 255, 255, 0.56);
+  --t-side-hover: rgba(255, 255, 255, 0.07);
+  --t-side-raised: rgba(255, 255, 255, 0.09);
+  --t-side-sunken: rgba(0, 0, 0, 0.18);
+  --t-side-rule: rgba(255, 255, 255, 0.09);
+  --t-row: rgba(255, 255, 255, 0.06);
+  --t-row-hover: rgba(255, 255, 255, 0.11);
+  --t-row-edge: rgba(255, 255, 255, 0.07);
+  --t-active: #ffffff;
+  --t-active-ink: #0e0f0c;
+  --t-active-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
+
+  /* 右侧纯白画廊 + 中性石白微阶梯 */
+  --t-canvas: #ffffff;
+  --t-subtle: #f6f7f5;
+  --t-user: #f2f4f0;
+  --t-user-ink: #0e0f0c;
+  --t-user-border: rgba(14, 15, 12, 0.07);
+  --t-hairline: rgba(14, 15, 12, 0.09);
+  --t-hairline-soft: rgba(14, 15, 12, 0.055);
+  --t-hairline-strong: rgba(14, 15, 12, 0.14);
+
+  /* 墨色阶梯 */
+  --t-ink: #0e0f0c;
+  --t-ink-body: #3b3f3a;
+  --t-muted: #6a6f68;
+
+  /* 行内代码：中性块 + 深森字 */
+  --t-chip: #f2f4f0;
+  --t-chip-border: rgba(14, 15, 12, 0.07);
+  --t-chip-ink: #163300;
+
+  /* 5% 亮青柠焦点 */
+  --t-accent: #9fe870;
+  --t-accent-ink: #0e0f0c;
+  --t-link: #163300;
+  --t-focus: #163300;
+  --t-sel: rgba(159, 232, 112, 0.45);
+  --t-ring: rgba(22, 51, 0, 0.07);
+
+  /* 圆角：容器克制 */
+  --t-radius-nav: 6px;
+  --t-radius-code: 8px;
+  --t-radius-user: 10px;
+  --t-radius-composer: 12px;
+}
+
+/* 深色：夜栖深森 */
+html.lxh-on.lxh-dark {
+  --t-side: #0d1b05;
+  --t-side-ink: rgba(236, 238, 236, 0.84);
+  --t-side-muted: rgba(236, 238, 236, 0.52);
+  --t-side-hover: rgba(255, 255, 255, 0.05);
+  --t-side-raised: rgba(255, 255, 255, 0.06);
+  --t-side-sunken: rgba(0, 0, 0, 0.25);
+  --t-side-rule: rgba(255, 255, 255, 0.07);
+  --t-row: rgba(255, 255, 255, 0.04);
+  --t-row-hover: rgba(255, 255, 255, 0.08);
+  --t-row-edge: rgba(255, 255, 255, 0.06);
+  --t-active: #1f2a1a;
+  --t-active-ink: #f2f4f0;
+  --t-active-shadow: inset 0 0 0 1px rgba(189, 238, 99, 0.2);
+
+  --t-canvas: #141613;
+  --t-subtle: #1b1e1a;
+  --t-user: #222521;
+  --t-user-ink: #eceeec;
+  --t-user-border: rgba(255, 255, 255, 0.08);
+  --t-hairline: rgba(255, 255, 255, 0.08);
+  --t-hairline-soft: rgba(255, 255, 255, 0.05);
+  --t-hairline-strong: rgba(255, 255, 255, 0.13);
+
+  --t-ink: #eceeec;
+  --t-ink-body: #b6bcb4;
+  --t-muted: #8a9188;
+
+  --t-chip: #232622;
+  --t-chip-border: rgba(255, 255, 255, 0.09);
+  --t-chip-ink: #e2e6e0;
+
+  --t-accent: #bdee63;
+  --t-accent-ink: #11130c;
+  --t-link: #c8e9a8;
+  --t-focus: #bdee63;
+  --t-sel: rgba(189, 238, 99, 0.28);
+  --t-ring: rgba(189, 238, 99, 0.07);
+}
+
+/* ---------- 映射到 Antigravity 的设计变量（全部不透明） ---------- */
+html.lxh-on,
+html.lxh-on body,
+html.lxh-on body :is(.light, .theme-light, .dark, .theme-dark) {
+  --background: var(--t-canvas) !important;
+  --content: var(--t-canvas) !important;
+  --shell: var(--t-canvas) !important;
+  --sidebar: var(--t-side) !important;
+  --sidebar-secondary: var(--t-side-raised) !important;
+  --sidebar-muted: var(--t-side-sunken) !important;
+  --sidebar-border: var(--t-side-rule) !important;
+  --sidebar-foreground: var(--t-side-ink) !important;
+  --vscode-sideBar-background: var(--t-side) !important;
+  --card: var(--t-canvas) !important;
+  --card-border: var(--t-hairline) !important;
+  --card-edge: var(--t-hairline) !important;
+  --glass: var(--t-canvas) !important;
+  --glass-border: var(--t-hairline) !important;
+  --glass-highlight: transparent !important;
+  --onyx-frame: var(--t-canvas) !important;
+  --onyx-well: var(--t-subtle) !important;
+  --onyx-raised: var(--t-canvas) !important;
+  --onyx-selected: var(--t-user) !important;
+  --onyx-key: var(--t-canvas) !important;
+  --primary: var(--t-accent) !important;
+  --primary-foreground: var(--t-accent-ink) !important;
+  --foreground: var(--t-ink) !important;
+  --secondary: var(--t-subtle) !important;
+  --secondary-foreground: var(--t-ink) !important;
+  --muted: var(--t-subtle) !important;
+  --muted-foreground: var(--t-muted) !important;
+  --placeholder: var(--t-muted) !important;
+  --border: var(--t-hairline) !important;
+  --sash-line: var(--t-hairline) !important;
+  --link: var(--t-link) !important;
+  --color-link: var(--t-link) !important;
+  --focus-ring-color: var(--t-focus) !important;
+  --nux-focus-ring: var(--t-focus) !important;
+  --home-glow: transparent !important;
+  --editor-selection-background: var(--t-sel) !important;
+  --radius: 8px !important;
+}
+html.lxh-on { color-scheme: light; accent-color: #163300; }
+html.lxh-on.lxh-dark { color-scheme: dark; accent-color: var(--t-accent); }

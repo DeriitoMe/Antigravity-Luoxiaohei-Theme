@@ -1,0 +1,11 @@
+{
+  "id": "minimal",
+  "name": "简约",
+  "order": 2,
+  "stage": false,
+  "css": [
+    "tokens.css",
+    "skin.css"
+  ],
+  "note": "V4 定稿（handoff_package/ui_design_v4）：深森墨绿 #163300 侧栏 × 纯白画廊，亮青柠 #9FE870 只用于发送键等 ≤5% 焦点；纯平哑光（不做液态玻璃），只有纯白一种底，次要文字加深到 AA。装饰：侧栏竹林小桥暗纹、选中项黑咻小圆点、右下角灵质圆环。"
+}

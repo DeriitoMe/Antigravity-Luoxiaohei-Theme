@@ -1,0 +1,12 @@
+{
+  "id": "forest",
+  "name": "海报",
+  "order": 1,
+  "stage": true,
+  "css": [
+    "tokens.css",
+    "skin.css",
+    "stage.css"
+  ],
+  "note": "背景图 + 磨砂玻璃 + 浅绿对话框。皮肤 CSS 里写 html.lxh-on，打包时自动收窄成 html.lxh-on.lxh-skin-forest。"
+}

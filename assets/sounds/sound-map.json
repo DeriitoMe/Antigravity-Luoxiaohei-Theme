@@ -1,0 +1,293 @@
+{
+  "audioPolicy": {
+    "defaultMode": "soft",
+    "modeVolumeMultiplier": {
+      "mute": 0,
+      "soft": 0.42,
+      "normal": 0.72
+    },
+    "maxVolumeCap": 0.28,
+    "noOverlap": true,
+    "globalAutonomousCooldownMs": 9000,
+    "eventCooldownMs": 2200,
+    "clickThrottleMs": 550,
+    "defaultFadeInMs": 90,
+    "longSoundFadeInMs": 180
+  },
+  "events": {
+    "question_prompt": {
+      "volume": 0.24,
+      "probability": 1.0,
+      "priority": "event",
+      "sounds": [
+        "s013.ogg",
+        "s004.ogg",
+        "s010.ogg"
+      ]
+    },
+    "work_start_toss": {
+      "volume": 0.22,
+      "probability": 1.0,
+      "priority": "event",
+      "sounds": [
+        "s028.ogg",
+        "s011.ogg"
+      ]
+    },
+    "work_complete_short": {
+      "volume": 0.23,
+      "probability": 1.0,
+      "priority": "event",
+      "sounds": [
+        "s014.ogg"
+      ]
+    },
+    "work_complete": {
+      "volume": 0.25,
+      "probability": 1.0,
+      "priority": "event",
+      "sounds": [
+        "s029.ogg",
+        "s014.ogg"
+      ]
+    },
+    "work_complete_major": {
+      "volume": 0.27,
+      "probability": 1.0,
+      "priority": "event",
+      "fadeInMs": 140,
+      "sounds": [
+        "s027.ogg"
+      ]
+    },
+    "work_error": {
+      "volume": 0.24,
+      "probability": 1.0,
+      "priority": "event",
+      "sounds": [
+        "s030.ogg"
+      ]
+    },
+    "click_pet": {
+      "volume": 0.26,
+      "probability": 1.0,
+      "priority": "user",
+      "sounds": [
+        "s034.ogg",
+        "s016.ogg",
+        "s009.ogg"
+      ]
+    },
+    "click_heixiu": {
+      "volume": 0.2,
+      "playbackRate": 1.25,
+      "probability": 1.0,
+      "priority": "user",
+      "sounds": [
+        "s028.ogg"
+      ]
+    },
+    "pet_stroke": {
+      "volume": 0.22,
+      "probability": 1.0,
+      "priority": "user",
+      "sounds": [
+        "s005.ogg",
+        "s036.ogg"
+      ]
+    },
+    "pet_combo_5": {
+      "volume": 0.23,
+      "probability": 1.0,
+      "priority": "user",
+      "fadeInMs": 120,
+      "sounds": [
+        "s002.ogg"
+      ]
+    },
+    "drag_lift": {
+      "volume": 0.22,
+      "probability": 1.0,
+      "priority": "user",
+      "sounds": [
+        "s014.ogg"
+      ]
+    },
+    "theme_enable": {
+      "easterEggProbability": 0.15,
+      "volume": 0.27,
+      "probability": 1.0,
+      "priority": "event",
+      "fadeInMs": 120,
+      "sounds": [
+        "s001.ogg"
+      ],
+      "easterEggSounds": [
+        "s037.ogg"
+      ]
+    },
+    "theme_disable": {
+      "volume": 0.22,
+      "probability": 1.0,
+      "priority": "event",
+      "sounds": [
+        "s006.ogg"
+      ]
+    }
+  },
+  "actions": {
+    "02": {
+      "volume": 0.18,
+      "probability": 0.15,
+      "priority": "autonomous",
+      "sounds": [
+        "s009.ogg"
+      ]
+    },
+    "03": {
+      "volume": 0.14,
+      "probability": 1.0,
+      "fadeInMs": 220,
+      "priority": "autonomous",
+      "sounds": [
+        "s031.ogg"
+      ]
+    },
+    "04": {
+      "volume": 0.15,
+      "probability": 0.1,
+      "priority": "autonomous",
+      "sounds": [
+        "s006.ogg"
+      ]
+    },
+    "05": {
+      "volume": 0.15,
+      "probability": 0.1,
+      "priority": "autonomous",
+      "sounds": [
+        "s006.ogg"
+      ]
+    },
+    "06": {
+      "volume": 0.22,
+      "probability": 0.85,
+      "priority": "autonomous",
+      "sounds": [
+        "s014.ogg"
+      ]
+    },
+    "08": {
+      "volume": 0.24,
+      "probability": 1.0,
+      "priority": "user",
+      "sounds": [
+        "s009.ogg",
+        "s034.ogg"
+      ]
+    },
+    "09": {
+      "volume": 0.24,
+      "probability": 1.0,
+      "priority": "user",
+      "sounds": [
+        "s034.ogg",
+        "s016.ogg"
+      ]
+    },
+    "10": {
+      "volume": 0.2,
+      "probability": 0.4,
+      "priority": "autonomous",
+      "sounds": [
+        "s015.ogg"
+      ]
+    },
+    "11": {
+      "volume": 0.22,
+      "probability": 0.85,
+      "priority": "user",
+      "sounds": [
+        "s003.ogg"
+      ]
+    },
+    "12": {
+      "volume": 0.15,
+      "probability": 0.15,
+      "priority": "autonomous",
+      "sounds": [
+        "s012.ogg"
+      ]
+    },
+    "13": {
+      "volume": 0.24,
+      "probability": 1.0,
+      "priority": "event",
+      "sounds": [
+        "s013.ogg",
+        "s004.ogg",
+        "s010.ogg"
+      ]
+    },
+    "14": {
+      "volume": 0.25,
+      "probability": 1.0,
+      "priority": "event",
+      "sounds": [
+        "s029.ogg",
+        "s014.ogg"
+      ]
+    },
+    "15": {
+      "volume": 0.26,
+      "probability": 1.0,
+      "priority": "event",
+      "sounds": [
+        "s001.ogg"
+      ]
+    },
+    "16": {
+      "volume": 0.22,
+      "probability": 0.9,
+      "priority": "user",
+      "fadeInMs": 120,
+      "sounds": [
+        "s008.ogg"
+      ]
+    },
+    "17": {
+      "volume": 0.18,
+      "probability": 0.25,
+      "priority": "autonomous",
+      "sounds": [
+        "s009.ogg"
+      ]
+    },
+    "18": {
+      "volume": 0.18,
+      "probability": 0.25,
+      "priority": "autonomous",
+      "sounds": [
+        "s009.ogg"
+      ]
+    },
+    "19": {
+      "volume": 0.24,
+      "probability": 1.0,
+      "priority": "user",
+      "fadeInMs": 140,
+      "sounds": [
+        "s037.ogg",
+        "s038.ogg"
+      ]
+    },
+    "20": {
+      "volume": 0.2,
+      "probability": 0.9,
+      "priority": "user",
+      "sounds": [
+        "s007.ogg"
+      ]
+    }
+  }
+}

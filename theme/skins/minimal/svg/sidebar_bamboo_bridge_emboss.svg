@@ -1,0 +1,29 @@
+<svg viewBox="0 0 248 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Blind-Embossed Bamboo Grove, Arched Village Footbridge, Stream & Peeking Heixiu -->
+  <g fill="rgba(159, 232, 112, 0.055)">
+    <rect x="18" y="34" width="6" height="276" rx="2"/>
+    <rect x="44" y="68" width="5" height="242" rx="2"/>
+    <rect x="206" y="42" width="7" height="268" rx="2"/>
+    <rect x="228" y="88" width="5" height="222" rx="2"/>
+    <path d="M24 84 C42 74, 58 76, 68 84 C54 88, 38 89, 24 84 Z"/>
+    <path d="M24 94 C44 96, 62 104, 72 114 C56 110, 38 104, 24 94 Z"/>
+    <path d="M206 96 C188 86, 170 88, 160 96 C176 100, 192 101, 206 96 Z"/>
+    <path d="M206 108 C186 112, 170 120, 162 130 C178 124, 194 118, 206 108 Z"/>
+    <path d="M46 146 C64 138, 80 140, 90 148 C76 151, 60 151, 46 146 Z"/>
+  </g>
+  <g stroke="rgba(159, 232, 112, 0.10)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="124" cy="212" r="56" stroke-dasharray="3 5" stroke-width="1"/>
+    <path d="M52 248 Q124 202 196 248"/>
+    <path d="M62 256 Q124 214 186 256"/>
+    <line x1="82" y1="229" x2="82" y2="243"/>
+    <line x1="124" y1="215" x2="124" y2="229"/>
+    <line x1="166" y1="229" x2="166" y2="243"/>
+    <path d="M26 276 Q88 264 148 278 T236 274"/>
+    <path d="M48 292 Q112 282 174 294 T230 290" opacity="0.65"/>
+  </g>
+  <g transform="translate(115, 199)">
+    <circle cx="9" cy="11" r="7.5" fill="rgba(159, 232, 112, 0.10)"/>
+    <ellipse cx="6.8" cy="10.5" rx="1.2" ry="1.8" fill="#163300"/>
+    <ellipse cx="11.2" cy="10.5" rx="1.2" ry="1.8" fill="#163300"/>
+  </g>
+</svg>

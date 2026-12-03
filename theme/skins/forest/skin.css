@@ -1,0 +1,81 @@
+/* 界面换肤：画布底色、玻璃面板、气泡、输入框、代码块、滚动条。全部挂在 html.lxh-on 下，关掉即回原版。 */
+
+/* 底色只放在 html 上：body 若有不透明背景，会盖住 z-index:-1 的背景舞台。 */
+html.lxh-on { background: var(--lxh-canvas) !important; }
+html.lxh-on body { background: transparent !important; }
+
+/* 侧栏和顶层面板：磨砂玻璃 */
+html.lxh-on .bg-sidebar {
+  background: var(--sidebar) !important;
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+html.lxh-on [data-testid="conversation-row-sidebar"][data-selected="true"] {
+  background: var(--sidebar-secondary) !important;
+}
+
+/* 输入框：暖纸卡片 + 叶绿描边，聚焦时微微发光 */
+html.lxh-on .surface-composer-card {
+  background: var(--card) !important;
+  border-color: var(--lxh-ring) !important;
+  box-shadow: 0 8px 28px var(--lxh-shadow), inset 0 1px 0 var(--glass-highlight) !important;
+  backdrop-filter: blur(14px) saturate(1.1);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+html.lxh-on .surface-composer-card:focus-within {
+  box-shadow: 0 8px 28px var(--lxh-shadow), 0 0 0 3px var(--lxh-glow), inset 0 1px 0 var(--glass-highlight) !important;
+}
+html.lxh-on [data-testid="send-button"]:not(:disabled) {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+/* 用户气泡：淡苔绿玻璃 */
+html.lxh-on [data-testid="user-message-content"],
+html.lxh-on .agy-user-bubble {
+  background: var(--lxh-bubble) !important;
+  border: 1px solid var(--lxh-bubble-border);
+  backdrop-filter: blur(10px);
+}
+
+/* 代码块、终端、编辑器保持不透明，保证可读 */
+html.lxh-on [data-markdown-root] pre,
+html.lxh-on .prose pre {
+  background: var(--lxh-code) !important;
+  border-color: var(--border) !important;
+}
+html.lxh-on .xterm,
+html.lxh-on .xterm-viewport,
+html.lxh-on .monaco-editor,
+html.lxh-on .monaco-editor-background {
+  background-color: var(--lxh-code) !important;
+}
+
+/* 选中文字与滚动条 */
+html.lxh-on ::selection { background: var(--editor-selection-background); }
+html.lxh-on ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.lxh-on ::-webkit-scrollbar-track { background: transparent; }
+html.lxh-on ::-webkit-scrollbar-thumb {
+  background: var(--lxh-thumb);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+html.lxh-on ::-webkit-scrollbar-thumb:hover { background-color: var(--primary); }
+
+/* AI 回复：浅绿磨砂对话框，和用户气泡呼应，保证正文在背景图上看得清 */
+html.lxh-on [data-markdown-root]:not([data-testid="user-message-content"] [data-markdown-root]):not([data-markdown-root] [data-markdown-root]) {
+  padding: 10px 14px;
+  border: 1px solid var(--lxh-reply-border);
+  border-radius: 14px;
+  background: var(--lxh-reply);
+  backdrop-filter: blur(10px) saturate(1.05);
+  box-shadow: 0 2px 10px var(--lxh-shadow);
+}
+/* 表格：Antigravity 的表格会故意用负边距撑出正文栏（宽表格的设计），不能去改它的尺寸和位置，
+   否则会打乱它自己的横向滚动布局。这里只给表格本身铺一层同色磨砂底：
+   伸出气泡的那一截也有底色，看起来是“从气泡里探出来的卡片”，文字照样清楚。 */
+html.lxh-on [data-markdown-root] table { background: var(--lxh-reply-table) !important; }
+html.lxh-on [data-markdown-root] :is(th, td) { border-color: var(--lxh-reply-border) !important; }
+html.lxh-on [data-markdown-root] th { background: var(--lxh-reply-head) !important; }
+html.lxh-on [data-markdown-root] > :first-child { margin-top: 0; }
+html.lxh-on [data-markdown-root] > :last-child { margin-bottom: 0; }

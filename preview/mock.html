@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity 结构仿真 · 主题调试</title>
+<style>
+  /* 仿 Antigravity 2.36 的设计变量与结构，仅用于本地调试主题；真实类名与选择器取自现有主题对 2.36 的适配。 */
+  :root {
+    --background: #fbfbfa; --content: #fbfbfa; --shell: #f1f1ef; --sidebar: #f1f1ef;
+    --sidebar-border: rgba(0,0,0,.08); --card: #ffffff; --card-border: rgba(0,0,0,.1);
+    --glass: #ffffff; --primary: #1f6feb; --primary-foreground: #fff; --foreground: #1d1d1f;
+    --muted: rgba(0,0,0,.04); --muted-foreground: #6b6b70; --border: rgba(0,0,0,.1);
+    --secondary: rgba(0,0,0,.05); --placeholder: #9a9aa0;
+  }
+  html.dark, body.dark {
+    --background: #161617; --content: #161617; --shell: #1d1d1f; --sidebar: #1d1d1f;
+    --sidebar-border: rgba(255,255,255,.08); --card: #232325; --card-border: rgba(255,255,255,.1);
+    --glass: #232325; --primary: #4c8dff; --foreground: #ececee; --muted: rgba(255,255,255,.05);
+    --muted-foreground: #9d9da3; --border: rgba(255,255,255,.1); --secondary: rgba(255,255,255,.06); --placeholder: #77777d;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--shell); color: var(--foreground); font: 14px/1.6 "Inter", system-ui, "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+  #antigravity { display: flex; height: 100vh; }
+  .bg-sidebar { width: 260px; flex: none; background: var(--sidebar); border-right: 1px solid var(--sidebar-border); padding: 44px 10px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .bg-sidebar h4 { margin: 14px 8px 6px; font-size: 12px; color: var(--muted-foreground); font-weight: 500; }
+  /* 仿 Antigravity 侧栏：新建按钮（凸起）、分组标题条（底座）、项目分组行（凸起） */
+  .sb-new { margin: 0 4px 6px; padding: 8px 12px; border: 0; border-radius: 8px; background: var(--secondary); color: var(--foreground); text-align: left; font: inherit; cursor: pointer; }
+  .sb-nav { padding: 6px 12px; color: var(--foreground); }
+  .bg-sidebar h4.sb-sec { margin: 12px 0 4px; padding: 5px 12px; background: var(--muted); border-radius: 6px; }
+  .sb-folder { margin-top: 4px; padding: 6px 12px; border-radius: 6px; background: var(--secondary); color: var(--foreground); }
+  .sb-foot { margin-top: auto; padding: 8px 12px; color: var(--foreground); }
+  [data-testid="conversation-row-sidebar"] small { float: right; color: var(--muted-foreground); }
+  [data-testid="conversation-row-sidebar"] { padding: 7px 10px; border-radius: 8px; color: var(--foreground); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  [data-testid="conversation-row-sidebar"][data-selected="true"], [data-testid="conversation-row-sidebar"]:hover { background: var(--secondary); }
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--content); }
+  .topbar { height: 40px; flex: none; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 16px; color: var(--muted-foreground); font-size: 13px; }
+  .scroll { flex: 1; overflow: auto; }
+  .column { max-width: 760px; margin: 0 auto; padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .user-row { display: flex; justify-content: flex-end; }
+  .agy-user-bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; background: var(--secondary); }
+  [data-markdown-root] p { margin: 0 0 10px; }
+  [data-markdown-root] pre { margin: 10px 0; padding: 12px 14px; border-radius: 10px; background: var(--muted); border: 1px solid var(--border); overflow: auto; font: 12.5px/1.55 "Cascadia Code", Consolas, monospace; }
+  [data-markdown-root] code { font-family: "Cascadia Code", Consolas, monospace; }
+  .tool-row { font-size: 12.5px; color: var(--muted-foreground); padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; }
+  .composer-wrap { flex: none; padding: 8px 24px 18px; }
+  .agentSidePanelInputBox { max-width: 760px; margin: 0 auto; }
+  .surface-composer-card { position: relative; background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 12px 12px 8px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  [data-lexical-editor="true"] { min-height: 44px; outline: none; color: var(--foreground); }
+  [data-lexical-editor="true"]:empty::before { content: "让 agent 做点什么…"; color: var(--placeholder); }
+  .composer-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; color: var(--muted-foreground); font-size: 12px; }
+  .composer-bar button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--primary); color: var(--primary-foreground); cursor: pointer; }
+  /* 调试面板（不属于 Antigravity） */
+  #mock-tools { position: fixed; left: 270px; bottom: 14px; z-index: 10; display: flex; gap: 6px; font: 12px system-ui; }
+  #mock-tools button { padding: 4px 8px; border-radius: 6px; border: 1px solid #8884; background: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="antigravity">
+  <aside class="bg-sidebar">
+    <button class="sb-new">＋ 新建对话</button>
+    <div class="sb-nav">◷ 自动化</div>
+    <div class="sb-nav">▤ 自定义</div>
+    <h4 class="sb-sec">项目</h4>
+    <div class="sb-folder">▸ hemo</div>
+    <div data-testid="conversation-row-sidebar" data-selected="true">给项目加一个登录页 <small>36m</small></div>
+    <div data-testid="conversation-row-sidebar">修复构建脚本里的路径问题 <small>3h</small></div>
+    <div data-testid="conversation-row-sidebar">整理 README <small>2d</small></div>
+    <div class="sb-folder">▸ luoxiaohei atg</div>
+    <div data-testid="conversation-row-sidebar">数据库迁移方案 <small>1d</small></div>
+    <h4 class="sb-sec">对话</h4>
+    <div data-testid="conversation-row-sidebar">重构消息队列消费者 <small>2d</small></div>
+    <div class="sb-foot">⚙ 设置</div>
+  </aside>
+  <section class="main">
+    <div class="topbar">给项目加一个登录页</div>
+    <div class="scroll">
+      <div class="column">
+        <div class="user-row"><div class="agy-user-bubble" data-testid="user-message-content">帮我给这个项目加一个登录页，用现有的表单组件，提交后跳转到首页。</div></div>
+        <div class="tool-row">已读取 src/components/Form.tsx · 已搜索 "router"</div>
+        <div class="prose" data-markdown-root>
+          <p>好的。我先看了现有的表单组件和路由配置，计划如下：</p>
+          <p>1. 新建 <code>src/pages/Login.tsx</code>，复用 <code>Form</code> 与 <code>Input</code>；2. 在路由里注册 <code>/login</code>；3. 登录成功后用 <code>navigate('/')</code> 跳转。</p>
+          <pre><code>export function Login() {
+  const navigate = useNavigate();
+  return (
+    &lt;Form onSubmit={async (v) =&gt; { await signIn(v); navigate('/'); }}&gt;
+      &lt;Input name="email" label="邮箱" /&gt;
+      &lt;Input name="password" type="password" label="密码" /&gt;
+    &lt;/Form&gt;
+  );
+}</code></pre>
+          <div style="margin: 12px -48px; width: calc(100% + 96px)"><table style="width:100%;border-collapse:collapse;font-size:13px">
+            <tr><th style="border:1px solid #ccc;padding:6px;text-align:left">路线</th><th style="border:1px solid #ccc;padding:6px;text-align:left">优势</th><th style="border:1px solid #ccc;padding:6px;text-align:left">短板</th></tr>
+            <tr><td style="border:1px solid #ccc;padding:6px">方案 A（复用 Form）</td><td style="border:1px solid #ccc;padding:6px">改动最小，风格统一</td><td style="border:1px solid #ccc;padding:6px">表单校验要另外补</td></tr>
+            <tr><td style="border:1px solid #ccc;padding:6px">方案 B（新写组件）</td><td style="border:1px solid #ccc;padding:6px">灵活，可以加“记住我”</td><td style="border:1px solid #ccc;padding:6px">工作量大，需要补测试</td></tr>
+          </table></div>
+          <p>改动已经写好了，你可以运行 <code>npm run dev</code> 打开 <code>/login</code> 看看效果。</p>
+        </div>
+        <div class="user-row"><div class="agy-user-bubble" data-testid="user-message-content">很好，再加上“记住我”的复选框。</div></div>
+        <div class="prose" data-markdown-root><p>没问题，我在表单底部加一个“记住我”复选框，勾选后把登录状态保存 30 天。</p></div>
+      </div>
+    </div>
+    <div class="composer-wrap">
+      <div class="agentSidePanelInputBox">
+        <div class="surface-composer-card">
+          <div data-lexical-editor="true" contenteditable="true"></div>
+          <div class="composer-bar"><span>Gemini 3 Pro · Agent</span><span id="mock-btn"><button data-testid="send-button" title="发送">↑</button></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="mock-tools">
+  <button id="t-run">模拟 agent 运行</button>
+  <button id="t-dark">切换深色</button>
+  <button id="t-approve">模拟等确认</button>
+  <button id="t-error">模拟报错</button>
+  <button id="t-switch">切换会话</button>
+</div>
+<script>
+  const holder = document.getElementById('mock-btn');
+  const editor = document.querySelector('[data-lexical-editor="true"]');
+  let running = false;
+  // 和真机一样：运行中输入框有字时，“停止”会换回“发送”（排队发送），清空后再变回“停止”
+  // 和真机一样：正在跑的会话，侧栏那一行右边有 data-testid="status-loading-spinner"
+  const runningRows = new Set();
+  const syncRows = () => {
+    document.querySelectorAll('[data-testid="conversation-row-sidebar"]').forEach((r) => {
+      const has = r.querySelector('[data-testid="status-loading-spinner"]');
+      if (runningRows.has(r) && !has) r.insertAdjacentHTML('beforeend', '<span data-testid="status-loading-spinner" style="float:right">⋯</span>');
+      if (!runningRows.has(r) && has) has.remove();
+    });
+  };
+  const selectedRow = () => document.querySelector('[data-testid="conversation-row-sidebar"][data-selected="true"]');
+  const syncBtn = () => {
+    syncRows();
+    const stop = running && !editor.textContent.trim();
+    holder.innerHTML = stop
+      ? '<button data-testid="input-cancel-button" title="停止">■</button>'
+      : '<button data-testid="send-button" title="发送">↑</button>';
+  };
+  editor.addEventListener('input', syncBtn);
+  document.getElementById('t-run').onclick = (e) => {
+    running = !running;
+    if (running) runningRows.add(selectedRow()); else runningRows.delete(selectedRow());
+    syncBtn();
+    e.target.textContent = running ? '结束运行' : '模拟 agent 运行';
+  };
+  // 切换会话：选中下一行（不影响原来那一行是否在跑）
+  document.getElementById('t-switch').onclick = () => {
+    const rows = [...document.querySelectorAll('[data-testid="conversation-row-sidebar"]')];
+    const i = rows.indexOf(selectedRow());
+    rows.forEach((r) => r.removeAttribute('data-selected'));
+    rows[(i + 1) % rows.length].setAttribute('data-selected', 'true');
+    running = runningRows.has(selectedRow());
+    syncBtn();
+    document.getElementById('t-run').textContent = running ? '结束运行' : '模拟 agent 运行';
+  };
+  document.getElementById('t-dark').onclick = () => document.body.classList.toggle('dark');
+  // 等确认：在对话里插一行“接受 / 拒绝”按钮，再点一次移除
+  document.getElementById('t-approve').onclick = () => {
+    const old = document.getElementById('mock-approval');
+    if (old) { old.remove(); return; }
+    document.querySelector('.column').insertAdjacentHTML('beforeend',
+      '<div id="mock-approval" class="tool-row">运行命令 npm test？ <button>接受</button> <button>拒绝</button></div>');
+  };
+  // 报错：弹一个 role=alert 的提示，3 秒后消失
+  document.getElementById('t-error').onclick = () => {
+    const el = document.createElement('div');
+    el.setAttribute('role', 'alert');
+    el.textContent = '请求失败：网络错误';
+    el.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);padding:8px 14px;background:#fee;border:1px solid #f99;border-radius:8px;z-index:20';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  };
+</script>
+<script src="../dist/inject.js"></script>
+</body>
+</html>
