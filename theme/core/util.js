@@ -30,25 +30,59 @@ LXH.bus = (() => {
   };
 })();
 
+// 设置的保存：Antigravity 主窗口地址是 https://127.0.0.1:<端口>，端口每次启动由系统随机分配（constants.js 里
+// WINDOW_ORIGIN + DYNAMIC_PORT=0）。localStorage 按“协议+主机+端口”隔离，所以每次启动都是空的，设置全丢。
+// cookie 只按主机隔离、不分端口，所以设置同时写一份 cookie（lxh_settings，10 年有效），启动时取较新的那份。
+// 只存主题自己的开关和数值，不含任何对话内容。
 LXH.settings = (() => {
   const KEY = 'lxh:settings';
+  const COOKIE = 'lxh_settings';
   const defaults = {
     theme: true, skin: 'forest', tone: '', cat: true, motion: true, catX: 0.82, catSize: 1,
     bg: 'bg01', bgMode: 'fixed', clarity: 70, claritySide: 55,
-    tips: true, soundMode: 'soft',
+    tips: true, soundVolume: 50,
   };
-  let value = { ...defaults };
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (saved && typeof saved === 'object') value = { ...defaults, ...saved };
-  } catch (_) {}
+
+  const readCookie = () => {
+    try {
+      const hit = document.cookie.split('; ').find((c) => c.startsWith(`${COOKIE}=`));
+      return hit ? JSON.parse(decodeURIComponent(hit.slice(COOKIE.length + 1))) : null;
+    } catch (_) { return null; }
+  };
+  const writeCookie = (obj) => {
+    try {
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${COOKIE}=${encodeURIComponent(JSON.stringify(obj))}; Max-Age=315360000; Path=/; SameSite=Strict${secure}`;
+    } catch (_) {}
+  };
+  const readLocal = () => {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) { return null; }
+  };
+
+  // 两份都有时取保存时间（_t）较新的；旧版本没有 _t，当作 0
+  const pick = () => {
+    const c = readCookie();
+    const l = readLocal();
+    const ok = (o) => o && typeof o === 'object';
+    if (ok(c) && ok(l)) return (c._t || 0) >= (l._t || 0) ? c : l;
+    return ok(c) ? c : ok(l) ? l : {};
+  };
+
+  let value = { ...defaults, ...pick() };
   const listeners = new Set();
+  const persist = () => {
+    value = { ...value, _t: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (_) {}
+    writeCookie(value);
+  };
+  persist(); // 把旧版本只存在 localStorage 里的设置也补写进 cookie
+
   return {
     get: (k) => value[k],
     set(k, v) {
       if (value[k] === v) return;
       value = { ...value, [k]: v };
-      try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (_) {}
+      persist();
       listeners.forEach((fn) => { try { fn(k, v); } catch (_) {} });
     },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },

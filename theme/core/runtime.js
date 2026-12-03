@@ -151,8 +151,7 @@ LXH.mountMenu = () => {
       <div class="lxh-sep">小黑</div>
       <button type="button" class="lxh-row lxh-size">大小：<span class="lxh-v-size"></span></button>
       <label class="lxh-row"><input type="checkbox" data-k="tips"> 情境台词</label>
-      <button type="button" class="lxh-row lxh-soundnext">猫叫：<span class="lxh-v-sound"></span></button>
-      <button type="button" class="lxh-row lxh-diag">复制诊断信息</button>
+      <label class="lxh-row lxh-range">猫叫音量 <input type="range" min="0" max="100" step="5" data-r="soundVolume"><span class="lxh-v-vol"></span></label>
       <div class="lxh-panel-foot">v${LXH.version} · Ctrl+Alt+L 开关主题</div>
     </div>`;
   document.body.appendChild(root);
@@ -163,7 +162,7 @@ LXH.mountMenu = () => {
     root.querySelectorAll('input[data-k]').forEach((i) => { i.checked = !!LXH.settings.get(i.dataset.k); });
     root.querySelectorAll('input[data-r]').forEach((i) => { i.value = String(LXH.settings.get(i.dataset.r)); });
     root.querySelector('.lxh-v-skin').textContent = LXH.currentSkin().name;
-    root.querySelector('.lxh-v-sound').textContent = LXH.sound.modeName();
+    root.querySelector('.lxh-v-vol').textContent = `${LXH.sound.volume()}%`;
     const tone = LXH.currentTone();
     root.querySelector('.lxh-v-tone').textContent = tone ? tone.name : '';
     root.querySelector('.lxh-v-size').textContent = SIZE_NAMES[Number(LXH.settings.get('catSize'))] || '中';
@@ -178,11 +177,12 @@ LXH.mountMenu = () => {
   root.querySelectorAll('input[data-k]').forEach((i) => i.addEventListener('change', () => {
     LXH.settings.set(i.dataset.k, i.checked);
   }));
-  root.querySelector('.lxh-soundnext').addEventListener('click', () => {
-    if (LXH.sound.cycle() !== 'mute') LXH.sound.event('click_pet', { ignoreCooldown: true }); // 切换时试听一声
-    sync();
-  });
-  root.querySelectorAll('input[data-r]').forEach((i) => i.addEventListener('input', () => LXH.settings.set(i.dataset.r, Number(i.value))));
+  root.querySelectorAll('input[data-r]').forEach((i) => i.addEventListener('input', () => {
+    LXH.settings.set(i.dataset.r, Number(i.value));
+    if (i.dataset.r === 'soundVolume') root.querySelector('.lxh-v-vol').textContent = `${LXH.sound.volume()}%`;
+  }));
+  // 松手时按新音量试听一声
+  root.querySelector('input[data-r="soundVolume"]').addEventListener('change', () => LXH.sound.event('click_pet', { ignoreCooldown: true }));
   root.querySelector('.lxh-skinnext').addEventListener('click', () => {
     const list = LXH.skins || [];
     const i = list.findIndex((k) => k.id === LXH.currentSkin().id);
@@ -199,11 +199,6 @@ LXH.mountMenu = () => {
   root.querySelector('.lxh-size').addEventListener('click', () => {
     LXH.settings.set('catSize', (Number(LXH.settings.get('catSize')) + 1) % SIZE_NAMES.length || 0);
     sync();
-  });
-  root.querySelector('.lxh-diag').addEventListener('click', async () => {
-    const ok = await LXH.copyText(LXH.diagnose());
-    LXH.toast(ok ? '诊断信息已复制（不含对话内容），粘贴给 Claude 就行' : '复制失败，请重试');
-    close();
   });
   document.addEventListener('click', (e) => { if (!root.contains(e.target)) close(); });
   sync();
@@ -247,7 +242,14 @@ LXH.boot = () => {
   LXH.darkMode.watch();
   LXH.applySettings();
   LXH.settings.onChange(LXH.applySettings);
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', async (e) => {
+    // 开发者用的隐藏快捷键：Ctrl+Alt+Shift+D 复制诊断信息（菜单里不显示，普通用户看不到）
+    if (e.ctrlKey && e.altKey && e.shiftKey && (e.key === 'd' || e.key === 'D')) {
+      e.preventDefault();
+      const ok = await LXH.copyText(LXH.diagnose());
+      LXH.toast(ok ? '诊断信息已复制（不含对话内容）' : '复制失败，请重试');
+      return;
+    }
     if (e.ctrlKey && e.altKey && (e.key === 'l' || e.key === 'L')) {
       LXH.settings.set('theme', !LXH.settings.get('theme'));
       LXH.sound.event(LXH.settings.get('theme') ? 'theme_enable' : 'theme_disable', { ignoreCooldown: true });
