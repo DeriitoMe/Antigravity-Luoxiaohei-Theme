@@ -35,7 +35,7 @@ LXH.settings = (() => {
   const defaults = {
     theme: true, skin: 'forest', tone: '', cat: true, motion: true, catX: 0.82, catSize: 1,
     bg: 'bg01', bgMode: 'fixed', clarity: 70, claritySide: 55,
-    tips: true, soundMode: 'soft',
+    tips: true, soundVolume: 50,
   };
   let value = { ...defaults };
   try {

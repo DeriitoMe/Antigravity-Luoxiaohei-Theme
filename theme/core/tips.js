@@ -3,7 +3,7 @@
 // 猫叫音效见下面的 LXH.sound（真实猫叫采样，按交接包 cat_sounds/action_sound_map.json 的护耳策略播放）。
 
 // 护耳猫叫控制器：真实猫叫采样（assets/sounds/，打包时内嵌），按映射表播放。
-//   三档音量 soundMode：soft 轻声（默认，实际约 0.06~0.11）/ normal 正常（约 0.10~0.19）/ mute 静音；最大音量 0.28 封顶；
+//   音量滑块 soundVolume 0~100%（默认 50% = 轻声，实际约 0.06~0.11；100% 约 0.12~0.22），0 = 静音；最大音量 0.28 封顶；
 //   不叠音（新的一声会停掉上一声）；分级冷却：自主动作 9s、事件 2.2s、点击 0.55s；短淡入防爆音；
 //   同一个池子不连续重复同一条。浏览器要求先有一次用户操作才能出声，之前的播放会被静默忽略。
 LXH.sound = (() => {
@@ -12,20 +12,24 @@ LXH.sound = (() => {
     modeVolumeMultiplier: { mute: 0, soft: 0.42, normal: 0.72 }, maxVolumeCap: 0.28, noOverlap: true,
     globalAutonomousCooldownMs: 9000, eventCooldownMs: 2200, clickThrottleMs: 550, defaultFadeInMs: 90,
   };
-  const MODES = [
-    { key: 'soft', name: '轻声喵' },
-    { key: 'normal', name: '正常喵' },
-    { key: 'mute', name: '静音' },
-  ];
+  // 音量滑块 soundVolume：0~100，默认 50；50 = 交接包映射表里的“轻声”档（soft 倍数 0.42），按比例线性缩放，0 = 静音。
+  // 兼容旧设置：以前存过三档 soundMode 的，第一次换算成滑块值（静音 0 / 轻声 50 / 正常 86）。
+  const BASE = ((POLICY.modeVolumeMultiplier || {}).soft) || 0.42;
   const SRC = LXH.sounds || {};
   let current = null;
   let fadeTimer = 0;
   const lastPick = new Map();
   const last = { autonomous: 0, event: 0, user: 0 };
 
-  const mode = () => {
-    const m = LXH.settings.get('soundMode');
-    return MODES.some((x) => x.key === m) ? m : 'soft';
+  const volume = () => {
+    let v = LXH.settings.get('soundVolume');
+    const old = LXH.settings.get('soundMode');
+    if (old && (v === undefined || v === 50)) {
+      v = { mute: 0, soft: 50, normal: 86 }[old] ?? 50;
+      LXH.settings.set('soundMode', undefined);
+      LXH.settings.set('soundVolume', v);
+    }
+    return Math.min(100, Math.max(0, Math.round(Number(v ?? 50))));
   };
 
   const stop = () => {
@@ -58,7 +62,7 @@ LXH.sound = (() => {
 
   // opts: force（忽略概率）、ignoreCooldown、priority（覆盖映射表里的优先级）
   const playEntry = (key, entry, opts = {}) => {
-    if (!entry || mode() === 'mute') return false;
+    if (!entry || volume() === 0) return false;
     const priority = opts.priority || entry.priority || 'autonomous';
     const now = Date.now();
     const prob = typeof entry.probability === 'number' ? entry.probability : 1;
@@ -70,7 +74,7 @@ LXH.sound = (() => {
     }
     const id = pick(key, entry);
     if (!id) return false;
-    const mult = (POLICY.modeVolumeMultiplier || {})[mode()] ?? 0.42;
+    const mult = BASE * (volume() / 50);
     const target = Math.min(POLICY.maxVolumeCap || 0.28, Math.max(0.01, (entry.volume || 0.22) * mult));
     if (POLICY.noOverlap !== false) stop();
     const audio = new Audio(SRC[id]);
@@ -86,16 +90,7 @@ LXH.sound = (() => {
   };
 
   return {
-    MODES,
-    mode,
-    modeName: () => (MODES.find((m) => m.key === mode()) || MODES[0]).name,
-    cycle() {
-      const i = MODES.findIndex((m) => m.key === mode());
-      const next = MODES[(i + 1) % MODES.length].key;
-      LXH.settings.set('soundMode', next);
-      if (next === 'mute') stop();
-      return next;
-    },
+    volume,
     // 工作流事件：question_prompt / work_start_toss / work_complete(_short/_major) / work_error / click_pet /
     // click_heixiu / pet_stroke / pet_combo_5 / drag_lift / theme_enable / theme_disable
     event: (name, opts) => playEntry(`event:${name}`, (MAP.events || {})[name], opts),

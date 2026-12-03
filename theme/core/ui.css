@@ -62,6 +62,7 @@ html.lxh-dark #lxh-menu .lxh-sep { color: #9fae98; border-top-color: rgba(200, 2
 #lxh-menu .lxh-row input { accent-color: #4f7a4a; margin: 0; }
 #lxh-menu .lxh-range { cursor: default; }
 #lxh-menu .lxh-range input[type="range"] { flex: 1; min-width: 0; width: 86px; cursor: pointer; }
+#lxh-menu .lxh-range .lxh-v-vol { min-width: 34px; text-align: right; font-size: 12px; opacity: 0.75; font-variant-numeric: tabular-nums; }
 #lxh-menu .lxh-panel-foot { padding: 6px 10px 0; color: #5d6b58; font-size: 11px; }
 
 #lxh-toast {
